@@ -39,3 +39,7 @@ _build/
 site/
 .cache/
 .claude/
+
+# Local design and browser-check output
+.taste-skill/
+.playwright-mcp/
