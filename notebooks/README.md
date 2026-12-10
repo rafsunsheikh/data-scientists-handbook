@@ -27,4 +27,4 @@ jupyter lab
 | [visualization/02_relationships.ipynb](visualization/02_relationships.ipynb) | [../data_visualization/relationships.md](../data_visualization/relationships.md) |
 | [visualization/03_trends.ipynb](visualization/03_trends.ipynb) | [../data_visualization/trends.md](../data_visualization/trends.md) |
 
-Each notebook generates its own synthetic data, so no external downloads are needed.
+The cleaning notebooks make up their own practice data in code. The visualisation notebooks also read the small CSV files in `sample_data/`. No external downloads are needed.

@@ -4,7 +4,7 @@ Thank you for your interest in improving this handbook! It is designed to grow o
 
 ## Ways to contribute
 
-- **Fill in stubbed sections.** Industry chapters and data-source pages are stubs — pick one you know and write it up.
+- **Deepen a chapter.** Every chapter is written, but most can take more worked examples, sources and edge cases. Pick one you know well and extend it.
 - **Add a notebook.** Concrete, runnable Python examples are the highest-leverage contribution. Drop them in `notebooks/` and link them from the relevant chapter.
 - **Improve existing content.** Fix factual errors, add citations, clarify explanations.
 - **Add visualizations.** Each viz chapter benefits from a worked example with code and an image.

@@ -21,6 +21,8 @@
   </p>
 </div>
 
+Project page: https://rafsunsheikh.github.io/data-scientists-handbook/
+
 <details>
   <summary>Table of Contents</summary>
   <ol>
@@ -29,7 +31,9 @@
     <li><a href="#how-to-use-this-handbook">How to use this handbook</a></li>
     <li><a href="#repository-layout">Repository layout</a></li>
     <li><a href="#quickstart">Quickstart</a></li>
+    <li><a href="#limits">Limits</a></li>
     <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#credits">Credits</a></li>
     <li><a href="#license">License</a></li>
   </ol>
 </details>
@@ -154,6 +158,8 @@ data-scientists-handbook/
 │   ├── multivariate.md
 │   └── dashboards_and_storytelling.md
 │
+├── docs/                      # the project page (GitHub Pages)
+│
 ├── notebooks/                 # runnable Python examples
 │   ├── README.md              # notebook index
 │   ├── cleaning/
@@ -177,11 +183,30 @@ jupyter lab
 
 Then open any notebook under `notebooks/`. There are four cleaning notebooks (inspection and profiling, missing values, outliers, text cleaning) and three visualization notebooks (distributions, relationships, trends). See [`notebooks/README.md`](notebooks/README.md) for the full list.
 
+All seven notebooks were last run top to bottom on a fresh kernel in December 2026, with Python 3.14, pandas 3.1, matplotlib 3.11 and seaborn 0.13. They print some deprecation warnings with these versions but no errors. The cleaning notebooks make up their own practice data in code. The visualisation notebooks also read the small practice CSV files in `notebooks/sample_data/`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Limits
+
+* The chapters are summaries with pointers to deeper sources. They are not a textbook and have not been peer reviewed.
+* The notebooks use made-up practice data, so they show how a method works, not findings about the real world.
+* [`data_visualization/_chart_catalog_reference.md`](data_visualization/_chart_catalog_reference.md) is a set of notes based on the [Data Visualisation Catalogue](https://datavizcatalogue.com) by Severino Ribecca. Go to that site for the original descriptions.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Contributing
 
 Contributions are welcome: new notebooks, worked visualization examples, corrections, citations and translations. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the style guide and the pull request checklist.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Credits
+
+* The missingness mechanisms in the cleaning chapters follow Rubin, D. B. (1976), "Inference and missing data", Biometrika 63(3). Each chapter lists its own sources, and [`references/README.md`](references/README.md) collects the reading list.
+* The chart catalogue notes draw on the [Data Visualisation Catalogue](https://datavizcatalogue.com) by Severino Ribecca.
+* The notebooks use [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/), [matplotlib](https://matplotlib.org/), [seaborn](https://seaborn.pydata.org/), [plotly](https://plotly.com/python/) and [scikit-learn](https://scikit-learn.org/).
+* The project page in [`docs/`](docs/) is set in [Barlow](https://github.com/jpt/barlow) by The Barlow Project Authors, under the SIL Open Font License 1.1 ([`docs/fonts/OFL.txt`](docs/fonts/OFL.txt)). Its charts are output from the handbook's own notebooks.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
