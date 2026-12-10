@@ -1,0 +1,11 @@
+product,price,ram_gb,storage_gb,battery_hours,rating,category
+Laptop Pro,1299,16,512,4.2,9.1,Tech
+Laptop Air,899,8,256,3.8,8.5,Tech
+Phone X,999,6,128,3.5,8.8,Tech
+Phone Lite,499,4,64,3.0,7.2,Tech
+Tablet S,599,8,256,3.2,8.0,Tech
+Watch Pro,399,2,64,2.1,7.5,Tech
+Headphones,249,1,0,2.0,7.8,Audio
+Speaker,179,1,0,1.5,7.0,Audio
+Camera DSLR,1499,24,1024,5.0,8.2,Photo
+Camera Mirrorless,1799,30,1024,5.5,9.0,Photo

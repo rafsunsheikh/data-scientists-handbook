@@ -25,7 +25,7 @@ data/processed/
 *.hdf5
 *.pickle
 *.pkl
-!notebooks/sample_data/*.csv
+!notebooks/sample_data/**/*.csv
 
 # OS / editor
 .DS_Store
@@ -39,3 +39,7 @@ _build/
 site/
 .cache/
 .claude/
+
+# Local design and browser-check output
+.taste-skill/
+.playwright-mcp/

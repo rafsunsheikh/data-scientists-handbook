@@ -24,7 +24,7 @@ import requests
 from selectolax.parser import HTMLParser
 
 url = "https://example.com/data-page"
-response = requests.get(url, headers={"User-Agent": "DataScienceHandbook (mailto:rafsun.sheikh@audd.digital)"})
+response = requests.get(url, headers={"User-Agent": "DataScienceHandbook (mailto:you@example.com)"})
 response.raise_for_status()
 
 tree = HTMLParser(response.text)

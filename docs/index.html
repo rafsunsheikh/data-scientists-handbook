@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Data Scientist's Handbook: an open reference with notebooks</title>
+<meta name="description" content="An open handbook for data scientists: 55 chapters in five parts on data types, data sources, industries, cleaning and visualisation, plus seven Jupyter notebooks that run top to bottom.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ff7a1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7a1f'/%3E%3Crect x='8' y='6' width='16' height='20' fill='%23fff'/%3E%3Crect x='11' y='11' width='10' height='2' fill='%23050f16'/%3E%3Crect x='11' y='16' width='7' height='2' fill='%23050f16'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://rafsunsheikh.github.io/data-scientists-handbook/">
+<meta property="og:title" content="The Data Scientist's Handbook">
+<meta property="og:description" content="55 chapters in five parts, plus seven Jupyter notebooks for cleaning and visualising data. Free to read under the MIT licence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafsunsheikh.github.io/data-scientists-handbook/">
+<meta property="og:image" content="https://rafsunsheikh.github.io/data-scientists-handbook/img/imputed-distributions.webp">
+<link rel="preload" href="fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #ff7a1f;
+  --ink: #050f16;
+  --muted: #5a2306;
+  --paper: #ffffff;
+  --paper-ink: #050f16;
+  --paper-soft: #4a4f53;
+  --paper-tint: #efefed;
+  --accent: #050f16;
+  --accent-ink: #ff7a1f;
+
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* taste-skill-ignore: used only inside pre and code */
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --step-hero: clamp(2.75rem, 0.8rem + 6.4vw, 6.75rem);
+
+  --margin: clamp(16px, 3vw, 40px);
+  --gap-section: clamp(96px, 12vw, 200px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--text); font-size: var(--step-body); line-height: 1.5;
+  text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.on-ink :focus-visible, .btn:focus-visible { outline-color: var(--accent-ink); }
+::selection { background: var(--ink); color: var(--accent-ink); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 0.95; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.skip { position: absolute; left: var(--margin); top: -60px; background: var(--ink); color: var(--accent-ink); padding: 12px 16px; z-index: 10; }
+.skip:focus { top: 12px; }
+.wrap { padding-inline: var(--margin); max-width: 1440px; margin-inline: auto; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Shaped paper edges: scallops and zigzags are masks on filled bands, never outlines */
+.scallop-top, .scallop-bottom { position: relative; }
+.scallop-top::before, .scallop-bottom::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 14px; background: var(--paper);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='14' r='14'/%3E%3C/svg%3E") repeat-x left bottom / 28px 14px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='14' r='14'/%3E%3C/svg%3E") repeat-x left bottom / 28px 14px;
+}
+.scallop-top::before { top: -13px; }
+.scallop-bottom::after { bottom: -13px; transform: scaleY(-1); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px; background: var(--accent); color: var(--accent-ink);
+  font-family: var(--display); font-size: 1.375rem; letter-spacing: 0.01em; text-decoration: none;
+  border-radius: 0; transition: transform .18s var(--ease), background-color .18s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 22px; height: 22px; transition: transform .18s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+
+/* ---------- Hero: the handbook's title page ---------- */
+.hero { min-height: 100svh; display: grid; place-items: center; padding: clamp(16px, 4vh, 48px) var(--margin); }
+.title-page {
+  width: min(1120px, 100%); background: var(--paper); color: var(--paper-ink);
+  padding: clamp(24px, 4vw, 52px); display: grid; gap: clamp(24px, 3.4vh, 36px);
+}
+.title-page h1 { font-size: var(--step-hero); line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase; }
+.title-page h1 span { display: block; }
+@media (max-width: 700px) { .title-page h1 span { display: inline; } }
+.tp-mid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.tp-lead { font-size: var(--step-lead); line-height: 1.35; max-width: 30ch; }
+.tp-facts { list-style: none; margin: 20px 0 0; padding: 0; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; }
+.questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.questions li a {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px;
+  padding: 7px 0; text-decoration: none; min-height: 44px;
+}
+.questions .q { font-weight: 500; }
+.questions .leader { height: 4px; align-self: center; margin-top: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='4'%3E%3Ccircle cx='4.5' cy='2' r='1.6' fill='%23050f16'/%3E%3C/svg%3E"); background-size: 9px 4px; background-repeat: repeat-x; opacity: .55; }
+.questions .part { font-family: var(--display); font-size: 1.25rem; }
+.questions li a:hover .q { text-decoration: underline; text-decoration-thickness: 2px; }
+.tp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 8px; }
+.tp-foot .credit { font-size: var(--step-small); color: var(--paper-soft); }
+.tp-foot .textlink { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- Contents: the printed sheet ---------- */
+.contents { margin-top: var(--gap-section); }
+.sheet {
+  background: var(--paper); color: var(--paper-ink); width: min(1120px, 100%); margin-inline: auto;
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 72px);
+}
+.sheet-head { text-align: center; max-width: 46ch; margin: 0 auto clamp(40px, 5vw, 64px); }
+.sheet-head h2 { font-size: var(--step-head); }
+.sheet-head p { margin-top: 16px; color: var(--paper-soft); }
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(32px, 5vw, 80px); }
+.part h3 { font-size: 1.75rem; line-height: 1.05; }
+.part .part-note { font-size: var(--step-small); color: var(--paper-soft); margin: 6px 0 14px; }
+.part ul { list-style: none; margin: 0; padding: 0; }
+.part li a {
+  display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; min-height: 44px; align-items: baseline;
+  text-decoration: none;
+}
+.part li a:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; }
+.part li .wc { font-size: var(--step-small); color: var(--paper-soft); white-space: nowrap; }
+.part li.has-sample span:first-child::after { content: " (sample below)"; color: var(--muted); font-size: var(--step-small); }
+.part.wide { grid-column: 1 / -1; }
+.part.wide ul { columns: 2; column-gap: clamp(32px, 5vw, 80px); }
+.part.wide li { break-inside: avoid; }
+.sheet-close { text-align: center; margin-top: clamp(40px, 5vw, 64px); color: var(--paper-soft); }
+
+/* ---------- Sample chapter: pinned contents beside the page ---------- */
+.chapter { margin-top: var(--gap-section); }
+.chapter-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.chapter-side { position: sticky; top: 24px; }
+.chapter-side h2 { font-size: var(--step-head); }
+.chapter-side > p { margin-top: 20px; max-width: 32ch; font-size: var(--step-lead); line-height: 1.35; }
+.chapter-side nav { margin-top: 28px; }
+.chapter-side nav ol { list-style: none; margin: 0; padding: 0; }
+.chapter-side nav a { display: flex; align-items: center; min-height: 40px; text-decoration: none; font-weight: 500; transition: transform .18s var(--ease); }
+.chapter-side nav a:hover, .chapter-side nav a[aria-current="true"] { text-decoration: underline; transform: translateX(4px); }
+.page {
+  background: var(--paper); color: var(--paper-ink); padding: clamp(28px, 5vw, 72px);
+  font-size: var(--step-body); line-height: 1.6; min-width: 0;
+}
+.page h2 { font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem); margin-bottom: 24px; }
+.page h3 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); margin: 56px 0 16px; line-height: 1; scroll-margin-top: 24px; }
+.page h4 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.5rem; margin: 32px 0 12px; line-height: 1.05; }
+.page p, .page ul, .page ol { margin: 0 0 16px; max-width: 68ch; }
+.page li { margin-bottom: 6px; }
+.page blockquote { margin: 0 0 24px; padding: 20px 24px; background: var(--paper-tint); font-size: var(--step-lead); line-height: 1.4; max-width: none; }
+.page blockquote p { margin: 0; max-width: none; }
+.page p, .page li { overflow-wrap: anywhere; }
+.page code { font-family: var(--code); font-size: 0.88em; background: var(--paper-tint); padding: 1px 5px; }
+.page pre { background: var(--ink); color: #f4f4f2; padding: 20px 22px; overflow-x: auto; margin: 0 0 20px; font-size: 0.875rem; line-height: 1.55; }
+.page pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.page .table-wrap { overflow-x: auto; margin: 0 0 24px; }
+.page table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.4; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e4ddd6; }
+.page th { font-weight: 500; background: var(--paper-tint); }
+.page .footnote { margin-top: 48px; font-size: var(--step-small); color: var(--paper-soft); }
+.page .footnote hr { display: none; }
+.page .footnote ol { padding-left: 20px; }
+.page sup a { text-decoration: none; font-weight: 500; }
+
+/* ---------- Gallery: figures with label strips ---------- */
+.figures { margin-top: var(--gap-section); }
+.figures-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: end; margin-bottom: 40px; }
+.figures-head h2 { font-size: var(--step-head); }
+.figures-head p { font-size: var(--step-lead); line-height: 1.35; max-width: 40ch; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 12px; }
+.tile { display: flex; flex-direction: column; }
+.tile.span2 { grid-column: span 2; }
+.tile figure { margin: 0; display: flex; flex-direction: column; height: 100%; }
+.tile .shot { background: var(--paper); padding: 14px; flex: 1; display: grid; place-items: center; overflow: hidden; }
+.tile .shot img { width: 100%; height: auto; transition: transform .5s var(--ease); }
+.tile:hover .shot img { transform: scale(1.03); }
+.tile figcaption { padding: 12px 14px; min-height: 88px; font-size: var(--step-small); line-height: 1.35; display: grid; gap: 4px; }
+.tile figcaption b { font-weight: 500; font-size: 1rem; }
+.tile:nth-child(4n+1) figcaption { background: var(--ink); color: var(--paper); }
+.tile:nth-child(4n+2) figcaption { background: var(--paper-tint); color: var(--paper-ink); }
+.tile:nth-child(4n+3) figcaption { background: #ffd2b0; color: var(--paper-ink); }
+.tile:nth-child(4n+4) figcaption { background: #2b1205; color: var(--paper); }
+.figures-note { margin-top: 28px; max-width: 70ch; }
+
+/* ---------- How to use it: the itinerary slip ---------- */
+.use { margin-top: var(--gap-section); }
+.use-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.use-intro h2 { font-size: var(--step-head); }
+.use-intro p { margin-top: 20px; font-size: var(--step-lead); line-height: 1.35; max-width: 30ch; }
+.slip {
+  background: var(--paper); color: var(--paper-ink); padding: 36px clamp(20px, 3vw, 40px) 0; width: min(620px, 100%); justify-self: end;
+  position: relative;
+}
+.slip::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 16px; background: var(--paper);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 0h24L12 16z'/%3E%3C/svg%3E") repeat-x left top / 24px 16px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 0h24L12 16z'/%3E%3C/svg%3E") repeat-x left top / 24px 16px;
+}
+.slip h3 { font-family: var(--text); font-weight: 500; font-size: 1.125rem; letter-spacing: 0; margin: 28px 0 8px; line-height: 1.3; }
+.slip h3:first-child { margin-top: 0; }
+.slip .row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; font-size: 1rem; }
+.slip .row .leader { height: 4px; align-self: center; margin-top: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='4'%3E%3Ccircle cx='4.5' cy='2' r='1.6' fill='%23050f16'/%3E%3C/svg%3E"); background-size: 9px 4px; background-repeat: repeat-x; opacity: .45; }
+.slip .row .v { text-align: right; color: var(--paper-soft); }
+.slip pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 4px; background: var(--ink); color: #f4f4f2; padding: 14px 16px; font-family: var(--code); font-size: 0.875rem; line-height: 1.6; overflow-x: auto; }
+.slip .result { margin: 28px calc(-1 * clamp(20px, 3vw, 40px)) 0; background: var(--ink); color: var(--paper); padding: 14px clamp(20px, 3vw, 40px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 500; }
+
+/* ---------- About: a sheet with a tear-off strip ---------- */
+.about { margin-top: var(--gap-section); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.about-sheet { background: var(--paper); color: var(--paper-ink); padding: clamp(28px, 4vw, 56px); }
+.about-sheet h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); margin-bottom: 24px; }
+.about-sheet p { margin-bottom: 16px; max-width: 60ch; }
+.about-sheet .sig { font-style: italic; font-size: 1.375rem; margin-top: 8px; margin-bottom: 0; }
+.about-sheet .role { color: var(--paper-soft); font-size: var(--step-small); }
+.tear { margin-top: 32px; padding-top: 20px; position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.tear::before { content: ""; position: absolute; top: 0; left: calc(-1 * clamp(28px, 4vw, 56px)); right: calc(-1 * clamp(28px, 4vw, 56px)); height: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5'%3E%3Ccircle cx='6' cy='2.5' r='2.4' fill='%23ff7a1f'/%3E%3C/svg%3E"); background-size: 12px 5px; background-repeat: repeat-x; }
+.limits h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); margin-bottom: 24px; }
+.limits ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 20px; }
+.limits li { padding-left: 22px; position: relative; max-width: 52ch; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; background: var(--ink); }
+
+/* ---------- Footer: the back of the card ---------- */
+.back { margin-top: calc(var(--gap-section) + 14px); padding-bottom: var(--margin); }
+.back-card { background: var(--paper); color: var(--paper-ink); width: min(1120px, 100%); margin-inline: auto; padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 64px) 28px; }
+.back-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); }
+.back h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); text-transform: uppercase; }
+.back .msg { margin-top: 16px; max-width: 42ch; }
+.back .addr { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 1.125rem; }
+.back .addr a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 500; }
+.back .imprint { margin-top: 40px; font-size: var(--step-small); color: var(--paper-soft); text-align: center; line-height: 1.6; }
+.back .name { font-family: var(--display); font-size: clamp(2.75rem, 0.5rem + 9.5vw, 10rem); text-transform: uppercase; line-height: 0.85; letter-spacing: -0.03em; margin-top: clamp(40px, 6vw, 80px); color: var(--ink); text-align: center; }
+
+/* ---------- Motion: entrances, only when script runs and motion is welcome ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] > * { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js [data-reveal].in > * { opacity: 1; transform: none; }
+  .js [data-reveal].in > *:nth-child(2) { transition-delay: .08s; }
+  .js [data-reveal].in > *:nth-child(3) { transition-delay: .16s; }
+  .js [data-reveal].in > *:nth-child(4) { transition-delay: .24s; }
+  .js [data-reveal].in > *:nth-child(5) { transition-delay: .32s; }
+  .js .tiles[data-reveal].in > *:nth-child(n+6) { transition-delay: .4s; }
+  .title-page { animation: lift .9s var(--ease) both; }
+  @keyframes lift { from { opacity: 0; transform: translateY(28px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* ---------- Phone ---------- */
+@media (max-width: 900px) {
+  .tp-mid, .chapter-grid, .figures-head, .use-grid, .about, .back-grid { grid-template-columns: minmax(0, 1fr); }
+  .parts { grid-template-columns: minmax(0, 1fr); }
+  .part.wide ul { columns: 1; }
+  .chapter-side { position: static; }
+  .chapter-side nav { display: none; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 8px; }
+  .tile.span2 { grid-column: 1 / -1; }
+  .slip { justify-self: stretch; width: 100%; }
+  .tp-mid { display: contents; }
+  .tp-mid > div { order: 1; }
+  .tp-foot { order: 2; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 0; }
+  .questions { order: 3; }
+  .tp-foot .credit { order: 3; }
+  .tp-foot .btn { width: 100%; }
+}
+@media (max-width: 520px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .questions li a { grid-template-columns: 1fr auto; }
+  .questions .leader { display: none; }
+  .page { padding: 24px 18px; }
+  .sheet { padding-inline: 18px; }
+  .tile figcaption { min-height: 0; }
+  .page table { table-layout: fixed; font-size: 0.875rem; }
+  .page th, .page td { padding: 8px 6px; overflow-wrap: anywhere; hyphens: auto; }
+  .page td code { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contents">Skip to the contents</a>
+
+<header class="hero">
+  <article class="title-page" aria-labelledby="title">
+    <h1 id="title"><span>The Data Scientist's</span> <span>Handbook</span></h1>
+    <div class="tp-mid">
+      <div>
+        <p class="tp-lead">An open reference for data scientists, built around five questions every data project asks. Each chapter opens with a short summary and decision tables, and seven Jupyter notebooks show the cleaning and charting in Python.</p>
+        <ul class="tp-facts num">
+          <li>55 chapters in five parts</li>
+          <li>7 notebooks that run top to bottom</li>
+          <li>Free to read, MIT licence</li>
+        </ul>
+      </div>
+      <ol class="questions" aria-label="The five questions, in reading order">
+        <li><a href="#part-types"><span class="q">What kind of data is this?</span><span class="leader" aria-hidden="true"></span><span class="part">Data types</span></a></li>
+        <li><a href="#part-sources"><span class="q">Where does it come from?</span><span class="leader" aria-hidden="true"></span><span class="part">Data sources</span></a></li>
+        <li><a href="#part-industries"><span class="q">How do industries shape it?</span><span class="leader" aria-hidden="true"></span><span class="part">Industries</span></a></li>
+        <li><a href="#part-cleaning"><span class="q">How do I clean it?</span><span class="leader" aria-hidden="true"></span><span class="part">Data cleaning</span></a></li>
+        <li><a href="#part-visualization"><span class="q">How do I show it?</span><span class="leader" aria-hidden="true"></span><span class="part">Visualisation</span></a></li>
+      </ol>
+    </div>
+    <div class="tp-foot">
+      <p class="credit">Written by Rafsun Sheikh, May to June 2026</p>
+      <a class="btn" href="https://github.com/rafsunsheikh/data-scientists-handbook">Read it on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="textlink" href="#chapter">Read a sample chapter</a>
+    </div>
+  </article>
+</header>
+
+<main id="main">
+
+<section class="contents wrap" id="contents" aria-labelledby="contents-title">
+  <div class="sheet scallop-top scallop-bottom" data-reveal>
+    <div class="sheet-head">
+      <h2 id="contents-title">Contents</h2>
+      <p>Every chapter is one Markdown file on GitHub. The number beside each title is its length, so you can tell a quick read from a long one.</p>
+    </div>
+<!-- contents:start -->
+<div class="parts">
+  <div class="part" id="part-types">
+    <h3>Data types</h3>
+    <p class="part-note">What kind of data is this? 9 chapters.</p>
+    <ul>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/audio.md"><span>Audio Data</span><span class="wc num">735 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/categorical.md"><span>Categorical Data</span><span class="wc num">748 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/geospatial.md"><span>Geospatial Data</span><span class="wc num">879 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/graph.md"><span>Graph and Network Data</span><span class="wc num">845 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/image.md"><span>Image Data</span><span class="wc num">847 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/multimodal.md"><span>Multimodal Data</span><span class="wc num">680 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/numerical.md"><span>Numerical Data</span><span class="wc num">799 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/text.md"><span>Text Data</span><span class="wc num">855 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_types/time_series.md"><span>Time Series Data</span><span class="wc num">821 words</span></a></li>
+    </ul>
+  </div>
+  <div class="part" id="part-sources">
+    <h3>Data sources</h3>
+    <p class="part-note">Where does it come from? 9 chapters.</p>
+    <ul>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/apis.md"><span>APIs as Data Sources</span><span class="wc num">2,178 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/databases.md"><span>Databases as Data Sources</span><span class="wc num">2,291 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/files.md"><span>Files as Data Sources</span><span class="wc num">2,922 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/public_datasets.md"><span>Public Datasets</span><span class="wc num">2,488 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/sensors_iot.md"><span>Sensors and IoT</span><span class="wc num">1,963 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/streaming.md"><span>Streaming Data Sources</span><span class="wc num">2,125 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/surveys.md"><span>Surveys as Data Sources</span><span class="wc num">2,577 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/synthetic.md"><span>Synthetic Data</span><span class="wc num">2,562 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_sources/web_scraping.md"><span>Web Scraping</span><span class="wc num">1,951 words</span></a></li>
+    </ul>
+  </div>
+  <div class="part wide" id="part-industries">
+    <h3>Industries</h3>
+    <p class="part-note">How do industries shape it? 15 chapters.</p>
+    <ul>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/agriculture.md"><span>Agriculture</span><span class="wc num">1,975 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/cybersecurity.md"><span>Cybersecurity</span><span class="wc num">2,183 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/education.md"><span>Education</span><span class="wc num">1,911 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/energy_utilities.md"><span>Energy and Utilities</span><span class="wc num">1,776 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/finance.md"><span>Finance</span><span class="wc num">1,776 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/government_public_sector.md"><span>Government and Public Sector</span><span class="wc num">1,834 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/healthcare.md"><span>Healthcare</span><span class="wc num">1,870 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/insurance.md"><span>Insurance</span><span class="wc num">2,051 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/manufacturing.md"><span>Manufacturing</span><span class="wc num">1,672 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/marketing_advertising.md"><span>Marketing and Advertising</span><span class="wc num">1,827 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/media_entertainment.md"><span>Media and Entertainment</span><span class="wc num">1,905 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/real_estate.md"><span>Real Estate</span><span class="wc num">1,913 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/retail_ecommerce.md"><span>Retail and E-commerce</span><span class="wc num">1,774 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/telecom.md"><span>Telecommunications</span><span class="wc num">1,839 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/industries/transportation_logistics.md"><span>Transportation and Logistics</span><span class="wc num">1,826 words</span></a></li>
+    </ul>
+  </div>
+  <div class="part" id="part-cleaning">
+    <h3>Data cleaning</h3>
+    <p class="part-note">How do I clean it? 11 chapters.</p>
+    <ul>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/audio_cleaning.md"><span>Audio Cleaning</span><span class="wc num">475 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/data_types_and_parsing.md"><span>Data Types and Parsing</span><span class="wc num">575 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/duplicates.md"><span>Duplicates</span><span class="wc num">432 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/feature_scaling_encoding.md"><span>Feature Scaling and Encoding</span><span class="wc num">694 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/geospatial_cleaning.md"><span>Geospatial Cleaning</span><span class="wc num">605 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/image_cleaning.md"><span>Image Cleaning</span><span class="wc num">527 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/inconsistent_categories.md"><span>Inconsistent Categorical Values</span><span class="wc num">488 words</span></a></li>
+      <li class="has-sample"><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/missing_values.md"><span>Missing Values</span><span class="wc num">764 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/outliers.md"><span>Outliers</span><span class="wc num">702 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/text_cleaning.md"><span>Text Cleaning</span><span class="wc num">606 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/time_series_cleaning.md"><span>Time Series Cleaning</span><span class="wc num">562 words</span></a></li>
+    </ul>
+  </div>
+  <div class="part" id="part-visualization">
+    <h3>Visualisation</h3>
+    <p class="part-note">How do I show it? 11 chapters.</p>
+    <ul>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/comparisons.md"><span>Visualizing Comparisons</span><span class="wc num">582 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/compositions.md"><span>Visualizing Compositions</span><span class="wc num">642 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/dashboards_and_storytelling.md"><span>Dashboards and Data Storytelling</span><span class="wc num">681 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/distributions.md"><span>Visualizing Distributions</span><span class="wc num">656 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/geospatial_viz.md"><span>Geospatial Visualization</span><span class="wc num">726 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/image_viz.md"><span>Image Visualization</span><span class="wc num">581 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/multivariate.md"><span>Multivariate Visualization</span><span class="wc num">672 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/network_viz.md"><span>Network Visualization</span><span class="wc num">525 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/relationships.md"><span>Visualizing Relationships</span><span class="wc num">676 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/text_viz.md"><span>Text Visualization</span><span class="wc num">615 words</span></a></li>
+      <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_visualization/trends.md"><span>Visualizing Trends Over Time</span><span class="wc num">615 words</span></a></li>
+    </ul>
+  </div>
+</div>
+<!-- contents:end -->
+    <p class="sheet-close">Each part also has a guide page that ties its chapters together, and <a href="https://github.com/rafsunsheikh/data-scientists-handbook/tree/main/references">a reading list</a> of textbooks and papers.</p>
+  </div>
+</section>
+
+<section class="chapter wrap" id="chapter" aria-labelledby="chapter-title">
+  <div class="chapter-grid">
+    <aside class="chapter-side" data-reveal>
+      <h2 id="chapter-title">A sample chapter</h2>
+      <p>This is the missing values chapter from the cleaning part, in full, as it reads <a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/data_cleaning/missing_values.md">on GitHub</a>.</p>
+      <nav aria-label="Sections of the sample chapter">
+<!-- toc:start -->
+        <ol>
+          <li><a href="#mv-1-missingness-mechanisms-rubin-1976">Missingness mechanisms (Rubin, 1976)</a></li>
+          <li><a href="#mv-2-detection-python">Detection (Python)</a></li>
+          <li><a href="#mv-3-strategies-by-data-type">Strategies by data type</a></li>
+          <li><a href="#mv-4-the-leak-you-ll-create-if-you-re-not-careful">The leak you'll create if you're not careful</a></li>
+          <li><a href="#mv-5-the-indicator-trick">The indicator trick</a></li>
+          <li><a href="#mv-6-common-pitfalls">Common pitfalls</a></li>
+          <li><a href="#mv-7-companion-notebook">Companion notebook</a></li>
+        </ol>
+<!-- toc:end -->
+      </nav>
+    </aside>
+    <article class="page" aria-label="Chapter: Missing Values">
+<!-- chapter:start -->
+<h2 id="mv-missing-values">Missing Values</h2>
+<blockquote>
+<p><strong>TL;DR</strong>: Before choosing a method, classify <em>why</em> the value is missing (MCAR, MAR, MNAR). Then pick the simplest method that respects that mechanism and doesn't leak across train/test. Mean-imputation is almost never the right answer for anything other than a quick baseline.</p>
+</blockquote>
+<h3 id="mv-1-missingness-mechanisms-rubin-1976">1. Missingness mechanisms (Rubin, 1976 <sup id="fnref:rubin"><a class="footnote-ref" href="#fn:rubin">1</a></sup>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Safe to ignore?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MCAR</strong>: Missing Completely At Random</td>
+<td>Missingness unrelated to any value (observed or not)</td>
+<td>sensor randomly drops packets</td>
+<td>Yes: listwise deletion unbiased but inefficient</td>
+</tr>
+<tr>
+<td><strong>MAR</strong>: Missing At Random</td>
+<td>Missingness depends on <em>observed</em> data</td>
+<td>older users skip the "income" question</td>
+<td>Imputation conditioned on observed data is unbiased</td>
+</tr>
+<tr>
+<td><strong>MNAR</strong>: Missing Not At Random</td>
+<td>Missingness depends on the <em>unobserved</em> value itself</td>
+<td>high earners refuse to report income</td>
+<td>Hard: needs explicit modeling of the missingness process</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can never <em>prove</em> a mechanism from data alone: you need domain knowledge. But you can falsify MCAR with a simple test: is missingness correlated with other observed variables?</p>
+<h3 id="mv-2-detection-python">2. Detection (Python)</h3>
+<pre><code class="language-python">import pandas as pd
+import missingno as msno
+
+df.isna().sum().sort_values(ascending=False)        # count per column
+df.isna().mean().sort_values(ascending=False)       # fraction per column
+df.isna().sum().sum()                               # total
+df.isna().any(axis=1).sum()                         # rows with any missing
+
+msno.matrix(df)        # visualize pattern by row
+msno.heatmap(df)       # correlations of missingness across columns
+msno.dendrogram(df)    # cluster columns by missingness pattern
+</code></pre>
+<p>A common red flag: <strong>structured missingness</strong>: entire blocks of rows have a column missing because they came from a different source or system. This is rarely MCAR.</p>
+<h3 id="mv-3-strategies-by-data-type">3. Strategies by data type</h3>
+<h4 id="mv-3-1-numerical">3.1 Numerical</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drop rows (listwise)</td>
+<td>&lt;5% missing, MCAR</td>
+</tr>
+<tr>
+<td>Drop column</td>
+<td>&gt;50% missing, low importance</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td>Quick baseline only; distorts variance</td>
+</tr>
+<tr>
+<td>Median</td>
+<td>Skewed data</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Discrete numerical</td>
+</tr>
+<tr>
+<td>KNN imputer</td>
+<td>Few correlated columns, moderate size</td>
+</tr>
+<tr>
+<td>MICE / IterativeImputer</td>
+<td>Multiple columns missing, MAR</td>
+</tr>
+<tr>
+<td>Model-based (regression, GBM)</td>
+<td>When you have signal in other columns</td>
+</tr>
+<tr>
+<td>Forward / back fill</td>
+<td>Time series only</td>
+</tr>
+<tr>
+<td>Indicator + impute</td>
+<td>Always pair imputation with a "was_missing" flag</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="mv-3-2-categorical">3.2 Categorical</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td>Quick baseline</td>
+</tr>
+<tr>
+<td>New category <code>"Missing"</code></td>
+<td>Most robust default; lets models learn the pattern</td>
+</tr>
+<tr>
+<td>Predicted from other features</td>
+<td>High signal in covariates</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="mv-3-3-time-series">3.3 Time series</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward fill</td>
+<td>Slow-changing values (e.g., daily price)</td>
+</tr>
+<tr>
+<td>Linear interpolation</td>
+<td>Smooth signals</td>
+</tr>
+<tr>
+<td>Spline interpolation</td>
+<td>Smooth signals with curvature</td>
+</tr>
+<tr>
+<td>Seasonal decomposition + interpolate residual</td>
+<td>Strong seasonality</td>
+</tr>
+<tr>
+<td>Kalman smoother / state space</td>
+<td>Principled, handles uncertainty</td>
+</tr>
+<tr>
+<td>Domain-specific (e.g., 0 for stockout)</td>
+<td>When zero is the truth</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="mv-3-4-text">3.4 Text</h4>
+<ul>
+<li>Empty string <code>""</code> is usually the right "missing".</li>
+<li>Beware of strings like <code>"NULL"</code>, <code>"None"</code>, <code>"N/A"</code>, <code>"-"</code>, <code>"nan"</code> that arrived as text and aren't recognized as missing.</li>
+</ul>
+<h4 id="mv-3-5-image-audio">3.5 Image / audio</h4>
+<ul>
+<li>Missing file → drop record or substitute a placeholder with explicit <code>missing=True</code> flag.</li>
+<li>Partial corruption: try-decode and reject.</li>
+</ul>
+<h3 id="mv-4-the-leak-you-ll-create-if-you-re-not-careful">4. The leak you'll create if you're not careful</h3>
+<pre><code class="language-python"># WRONG: fits imputer on full data, leaks test info into train
+df['x'] = SimpleImputer().fit_transform(df[['x']])
+train, test = train_test_split(df)
+
+# RIGHT: fit on train only
+train, test = train_test_split(df)
+imputer = SimpleImputer().fit(train[['x']])
+train['x'] = imputer.transform(train[['x']])
+test['x']  = imputer.transform(test[['x']])
+
+# BEST: wrap in a Pipeline so it can't be done wrong
+pipe = Pipeline([('impute', SimpleImputer()), ('model', LogisticRegression())])
+pipe.fit(X_train, y_train)
+</code></pre>
+<h3 id="mv-5-the-indicator-trick">5. The indicator trick</h3>
+<p>Whenever you impute, add a binary <code>was_missing_&lt;col&gt;</code> column. Tree-based models in particular often find that missingness itself is predictive. This is essential under MNAR.</p>
+<pre><code class="language-python">for col in cols_with_missing:
+    df[f'{col}_was_missing'] = df[col].isna().astype(int)
+df = df.fillna(df.median(numeric_only=True))
+</code></pre>
+<h3 id="mv-6-common-pitfalls">6. Common pitfalls</h3>
+<ol>
+<li><strong>Treating sentinel values as observed.</strong> <code>-1</code>, <code>999</code>, <code>9999-12-31</code>, <code>0</code> (for "unknown") will bias every statistic.</li>
+<li><strong>Imputing the target.</strong> Don't. Drop those rows or treat as a semi-supervised problem.</li>
+<li><strong>Forgetting to apply the same imputation at inference.</strong> Production breaks the day the first NaN arrives.</li>
+<li><strong>Imputing categorical with mean.</strong> Doesn't even make sense, and <code>sklearn</code> will silently coerce to float.</li>
+<li><strong>Imputing time series with global mean</strong> instead of using temporal structure.</li>
+<li><strong>Reporting model accuracy on imputed data</strong> without noting it.</li>
+</ol>
+<h3 id="mv-7-companion-notebook">7. Companion notebook</h3>
+<p><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/notebooks/cleaning/02_missing_values.ipynb"><code>../notebooks/cleaning/02_missing_values.ipynb</code></a></p>
+<div class="footnote">
+<ol>
+<li id="fn:rubin">
+<p>Rubin, D. B. (1976). <em>Inference and missing data.</em> Biometrika, 63(3), 581–592.&#160;<a class="footnote-backref" href="#fnref:rubin" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<!-- chapter:end -->
+    </article>
+  </div>
+</section>
+
+<section class="figures wrap" id="notebooks" aria-labelledby="figures-title">
+  <div class="figures-head" data-reveal>
+    <h2 id="figures-title">What the notebooks draw</h2>
+    <p>These seven charts came straight out of the handbook's notebooks, run top to bottom on a fresh kernel. Each notebook makes up its own practice data in code, so nothing here is real customer data.</p>
+  </div>
+  <ul class="tiles" data-reveal>
+    <li class="tile span2"><figure><div class="shot"><img src="img/imputed-distributions.webp" width="2780" height="794" loading="lazy" alt="Three density plots of income. The grey observed curve is compared with median, KNN and MICE imputation. Median imputation makes a tall spike; KNN stays closest to the observed curve."></div><figcaption><b>Three ways to fill a gap</b><span>Median, KNN and MICE imputation against the observed income curve.</span><span>Cleaning notebook 2: missing values</span></figcaption></figure></li>
+    <li class="tile"><figure><div class="shot"><img src="img/correlation-heatmap.webp" width="919" height="780" loading="lazy" alt="A correlation heatmap of the numeric columns in the practice customer table."></div><figcaption><b>A first profile</b><span>Correlations between the numeric columns.</span><span>Cleaning notebook 1: inspection and profiling</span></figcaption></figure></li>
+    <li class="tile"><figure><div class="shot"><img src="img/funnel-correlation.webp" width="1318" height="1168" loading="lazy" alt="A correlation matrix for ad spend, visits, conversions, revenue and bounce rate. Visits and ad spend correlate at 0.947; bounce rate is strongly negative against visits."></div><figcaption><b>Which metrics move together</b><span>A marketing funnel, built one column from the next.</span><span>Visualisation notebook 2: relationships</span></figcaption></figure></li>
+    <li class="tile span2"><figure><div class="shot"><img src="img/outlier-boxplot.webp" width="2780" height="780" loading="lazy" alt="Two panels showing the same skewed values as a box plot and as points, with the outliers standing out on the right."></div><figcaption><b>Spotting outliers</b><span>A box plot next to the raw points it summarises.</span><span>Cleaning notebook 3: outliers</span></figcaption></figure></li>
+    <li class="tile span2"><figure><div class="shot"><img src="img/winsorize.webp" width="1980" height="780" loading="lazy" alt="Two histograms: the original skewed data and the same data after capping the top and bottom percentiles."></div><figcaption><b>Capping, not deleting</b><span>The same data before and after winsorising at the percentiles.</span><span>Cleaning notebook 3: outliers</span></figcaption></figure></li>
+    <li class="tile span2"><figure><div class="shot"><img src="img/ecdf.webp" width="2768" height="968" loading="lazy" alt="Two ECDF plots of a skewed income variable, on a linear scale and a log scale, with lines marking the median and 90th percentile."></div><figcaption><b>The most honest single view</b><span>An ECDF of income on linear and log scales.</span><span>Visualisation notebook 1: distributions</span></figcaption></figure></li>
+    <li class="tile span2"><figure><div class="shot"><img src="img/hexbin.webp" width="3138" height="768" loading="lazy" alt="Five thousand points drawn three ways: a faint scatter that is still a blob, a hexbin plot, and a density view that shows the shape."></div><figcaption><b>Too many points to see</b><span>A faint scatter, a hexbin and a density view of 5,000 points.</span><span>Visualisation notebook 2: relationships</span></figcaption></figure></li>
+  </ul>
+  <p class="figures-note">The visualisation notebooks also read a few small practice CSV files from <code>notebooks/sample_data</code>. The charts above use only the data each notebook makes up in code.</p>
+</section>
+
+<section class="use wrap" id="use" aria-labelledby="use-title">
+  <div class="use-grid">
+    <div class="use-intro" data-reveal>
+      <h2 id="use-title">How to use it</h2>
+      <p>There is nothing to install to read it. You only need Python when you want to run the notebooks yourself.</p>
+    </div>
+    <div class="slip" data-reveal>
+      <h3>As a reference</h3>
+      <div class="row"><span>Open the chapter that matches today's problem</span><span class="leader" aria-hidden="true"></span><span class="v">summary first</span></div>
+      <div class="row"><span>Use its decision table to pick a method</span><span class="leader" aria-hidden="true"></span><span class="v">middle</span></div>
+      <h3>As a learning path</h3>
+      <div class="row"><span>Types, then sources, then cleaning</span><span class="leader" aria-hidden="true"></span><span class="v">31 chapters</span></div>
+      <div class="row"><span>Then visualisation, then industries</span><span class="leader" aria-hidden="true"></span><span class="v">26 chapters</span></div>
+      <h3>As a checklist</h3>
+      <div class="row"><span>Do I know each column's type and source?</span><span class="leader" aria-hidden="true"></span><span class="v">parts 1 and 2</span></div>
+      <div class="row"><span>Do I have a cleaning plan and a chart plan?</span><span class="leader" aria-hidden="true"></span><span class="v">parts 4 and 5</span></div>
+      <h3>Run the notebooks</h3>
+<pre><code>git clone https://github.com/rafsunsheikh/data-scientists-handbook.git
+cd data-scientists-handbook
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab</code></pre>
+      <div class="result"><span>All 7 notebooks ran top to bottom</span><span class="num">Python 3.14, December 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap" id="about" aria-labelledby="about-title">
+  <div class="about-sheet" data-reveal>
+    <h2 id="about-title">About the handbook</h2>
+    <p>I wrote this handbook in May and June 2026 as one place to look things up during a data project. It started as a scaffold of five folders and grew to 55 chapters, from the types of data a column can hold to the data each industry produces.</p>
+    <p>Each chapter follows the same shape: a short summary at the top, decision tables in the middle, code you can run, common mistakes, and the sources behind the claims.</p>
+    <p>The text is plain Markdown, so you can read it on GitHub, search it, fork it, or copy a chapter into your own notes.</p>
+    <p class="sig">Rafsun Sheikh</p>
+    <p class="role">Author</p>
+    <div class="tear">
+      <span>Found a mistake or want to add a chapter?</span>
+      <a class="btn" href="https://github.com/rafsunsheikh/data-scientists-handbook/issues">Open an issue</a>
+    </div>
+  </div>
+  <div class="limits" data-reveal>
+    <h2>What it is not</h2>
+    <ul>
+      <li>It is a set of summaries and pointers, not a textbook. For depth, follow each chapter's sources and the reading list.</li>
+      <li>It has not been peer reviewed. Corrections through issues or pull requests are welcome.</li>
+      <li>The notebooks use made-up practice data, so they show the method, not findings about the real world.</li>
+      <li>The notebooks were last checked with pandas 3.1, matplotlib 3.11 and seaborn 0.13. Newer versions may print warnings.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="back wrap" aria-labelledby="back-title">
+  <div class="back-card scallop-top">
+    <div class="back-grid">
+      <div>
+        <h2 id="back-title">Take it with you</h2>
+        <p class="msg">The handbook is free under the MIT licence. Read it, fork it, print a chapter, or send a fix.</p>
+      </div>
+      <div>
+        <ul class="addr">
+          <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook">The repository on GitHub</a></li>
+          <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/CONTRIBUTING.md">How to contribute</a></li>
+          <li><a href="https://github.com/rafsunsheikh/data-scientists-handbook/blob/main/LICENSE">MIT licence</a></li>
+          <li><a href="https://rafsunsheikh.github.io/">More projects by Rafsun Sheikh</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="imprint">Text and notebooks under the MIT licence. Charts made by the handbook's notebooks with pandas, matplotlib and seaborn. Set in Barlow and Barlow Condensed by The Barlow Project Authors, used under the <a href="fonts/OFL.txt">SIL Open Font License 1.1</a>. No trackers, no cookies.</p>
+  </div>
+  <p class="name" aria-hidden="true">Handbook</p>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  els.forEach(function (e) { io.observe(e); });
+  function sweep() { var b = window.innerHeight; els.forEach(function (e) { if (e.getBoundingClientRect().top < b) e.classList.add('in'); }); }
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.addEventListener('load', function () { setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 2500); });
+
+  var links = document.querySelectorAll('.chapter-side nav a');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var heads = document.querySelectorAll('.page h3[id]');
+  if (heads.length) {
+    var hio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          map[en.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    heads.forEach(function (h) { hio.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>
